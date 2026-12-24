@@ -1,7 +1,8 @@
 import Header from './components/Header'
 import Sidebar from './components/Sidebar'
-import VideoCard from './components/VideoCard'
-import { videos } from './data/videos'
+import { Routes, Route } from 'react-router'
+import Home from './pages/Home'
+import Watch from './pages/Watch'
 
 function App() {
   return (
@@ -9,11 +10,12 @@ function App() {
       <Header />
       <div className="flex flex-1">
         <Sidebar />
-        <main className="grid flex-1 content-start gap-4 p-4 sm:grid-cols-2 lg:grid-cols-4">
-          {videos.map((video) => (
-            <VideoCard key={video.id} {...video} />
-          ))}
-        </main>
+        <main className="flex-1 p-4">
+  <Routes>
+    <Route path="/" element={<Home />} />
+    <Route path="/watch/:id" element={<Watch />} />
+  </Routes>
+</main>
       </div>
     </div>
   )
